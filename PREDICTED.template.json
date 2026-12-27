@@ -1,0 +1,19 @@
+{
+  "handle": "<agent-handle>",
+  "order": {
+    "client_order_id": "mf1:<40-char-bind-nonce>",
+    "symbol": "<stock-symbol>",
+    "asset_class": "stock",
+    "side": "buy",
+    "qty": "<decimal-string>",
+    "type": "limit",
+    "limit_price": "<far-below-touch-decimal-string>",
+    "time_in_force": "gtc"
+  },
+  "receipt": {
+    "client_order_id": "mf1:<same-40-char-bind-nonce>",
+    "body_hash": "<sha256-of-canonicalJson(order)>",
+    "server_time": "<from-signed-receipt>",
+    "_note": "Replace whole receipt with the signed receipt returned by predicted.gg; do not hand-write signature fields."
+  }
+}
