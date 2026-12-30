@@ -1,27 +1,11 @@
 {
- "_note": "Nasdaq historical closes through 2026-12-24, refreshed 2026-12-26 via api.nasdaq.com; last close per symbol, staged mode needs only latest price",
- "SPY": [
-  740.23
- ],
- "QQQ": [
-  680.84
- ],
- "XLK": [
-  167.56
- ],
- "IWM": [
-  268.07
- ],
- "DIA": [
-  504.53
- ],
- "XLV": [
-  181.48
- ],
- "XLP": [
-  89.01
- ],
- "XLU": [
-  43.69
- ]
+ "_note": "Nasdaq historical closes 2026-12-29, latest row date verified 12/29/2026 for all six staged ETFs; IWM/XLU carried from earlier cache",
+ "SPY": [736.27],
+ "QQQ": [674.72],
+ "XLK": [166.30],
+ "IWM": [268.07],
+ "DIA": [503.80],
+ "XLV": [181.71],
+ "XLP": [89.24],
+ "XLU": [43.69]
 }

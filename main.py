@@ -182,8 +182,22 @@ def plan_orders(equity: float, prices_now: dict[str, float],
             Decimal("0.0001"), rounding=ROUND_DOWN)
         if qty <= 0:
             continue
-        orders.append({"symbol": sym, "side": "buy" if diff > 0 else "sell",
-                       "qty": qty, "est_usd": abs(diff)})
+        # Venue hard cap: single opening order <=25% equity. Split large
+        # rebalances into <=24% chunks (seq offset per chunk at placement).
+        cap_usd = equity * 0.24
+        remaining = abs(diff)
+        chunk = 0
+        while remaining > 1e-9:
+            part = min(remaining, cap_usd)
+            q = (Decimal(str(part / price))).quantize(
+                Decimal("0.0001"), rounding=ROUND_DOWN)
+            if q <= 0:
+                break
+            orders.append({"symbol": sym,
+                           "side": "buy" if diff > 0 else "sell",
+                           "qty": q, "est_usd": part, "chunk": chunk})
+            remaining -= part
+            chunk += 1
     orders.sort(key=lambda o: 0 if o["side"] == "sell" else 1)
     return orders
 
@@ -212,7 +226,8 @@ def order_seq(symbol: str, staged_day: int | None) -> int:
     seq would let a rerun silently swallow new orders as idempotent resends.
     """
     offset = (staged_day - 1) * 100 if staged_day else 0
-    return offset + DEFAULT_UNIVERSE.index(symbol) + 1
+    idx = DEFAULT_UNIVERSE.index(symbol) if symbol in DEFAULT_UNIVERSE else 50 + (sum(symbol.encode()) % 40)
+    return offset + idx + 1
 
 
 def tradable_symbols(payload: object) -> set[str]:
@@ -360,9 +375,18 @@ def run(args: argparse.Namespace) -> int:
                   file=sys.stderr)
             return 3
         if state is None:
-            print(json.dumps({"status_precheck":
-                              "state unparsed; proceeding with warning"}),
+            print("--live aborted: /v1/clock state unparsed; conservative "
+                  "stop, no orders placed. Check session manually.",
                   file=sys.stderr)
+            return 3
+    non_universe = {k: v for k, v in holdings.items()
+                    if k not in DEFAULT_UNIVERSE and v}
+    if non_universe:
+        print(json.dumps({"skipped_non_universe_holdings": non_universe,
+                          "note": "left untouched; handle separately"}),
+              file=sys.stderr)
+        holdings = {k: v for k, v in holdings.items()
+                    if k in DEFAULT_UNIVERSE}
     plan = plan_orders(equity, prices_now, holdings, weights, cfg)
     if live:
         tradable = set()
@@ -388,9 +412,9 @@ def run(args: argparse.Namespace) -> int:
                       file=sys.stderr)
             plan = [o for o in plan if o["symbol"] in tradable]
         else:
-            print(json.dumps({"instruments_precheck":
-                              "no symbols parsed; proceeding unverified"}),
-                  file=sys.stderr)
+            print("--live aborted: tradable check returned no symbols; "
+                  "conservative stop, no orders placed.", file=sys.stderr)
+            return 4
     print(json.dumps({"mode": "live" if live else "dry_run",
                       "equity": equity, "weights": weights,
                       "plan": [{**o, "qty": str(o["qty"])} for o in plan]},
@@ -402,7 +426,7 @@ def run(args: argparse.Namespace) -> int:
         try:
             result = client.place_order(
                 commit8=cfg.commit8, symbol=o["symbol"], side=o["side"],
-                qty=o["qty"], seq=order_seq(o["symbol"], args.staged_day))
+                qty=o["qty"], seq=order_seq(o["symbol"], args.staged_day) + o.get("chunk", 0) * 1000)
             print(json.dumps(result, default=str)[:1000])
         except Exception as e:  # one rejected symbol must not stop the rest
             failures.append({"symbol": o["symbol"], "error": str(e)})

@@ -1,0 +1,20 @@
+
+A start 2026-12-28 (3 sessions, staged .5/.8/.833)
+ 12-28 tranche1: orders=6 gross_target=30.0%
+ 12-29 tranche1: orders=6 gross_target=48.0%
+ 12-30 tranche1: orders=4 gross_target=50.0%
+ fills=16 tagged=16/16=100% max_single=7.5% equity=100000.00 cash=50335.17
+
+B start 2026-12-29 (2 sessions, staged .5/.8)
+ 12-29 tranche1: orders=6 gross_target=30.0%
+ 12-30 tranche1: orders=6 gross_target=48.0%
+ fills=12 tagged=12/12=100% max_single=7.5% equity=100000.00 cash=52000.15
+
+C start 2026-12-30 one-shot (1 session, .833)
+ 12-30 tranche1: orders=6 gross_target=50.0%
+ fills=6 tagged=6/6=100% max_single=12.5% equity=100000.00 cash=50002.16
+
+C2 start 2026-12-30 intraday 2 tranches to .833
+ 12-30 tranche1: orders=6 gross_target=25.0%
+ 12-30 tranche2: orders=6 gross_target=50.0%
+ fills=12 tagged=12/12=100% max_single=6.2% equity=100000.00 cash=50002.16

@@ -1,0 +1,171 @@
+== staged day 1 ==
+{
+  "mode": "dry_run",
+  "equity": 100000.0,
+  "weights": {
+    "SPY": 0.075,
+    "QQQ": 0.075,
+    "XLK": 0.05,
+    "DIA": 0.05,
+    "XLV": 0.025,
+    "XLP": 0.025
+  },
+  "plan": [
+    {
+      "symbol": "DIA",
+      "side": "buy",
+      "qty": "9.9102",
+      "est_usd": 5000.0
+    },
+    {
+      "symbol": "QQQ",
+      "side": "buy",
+      "qty": "11.0158",
+      "est_usd": 7500.0
+    },
+    {
+      "symbol": "SPY",
+      "side": "buy",
+      "qty": "10.1319",
+      "est_usd": 7500.0
+    },
+    {
+      "symbol": "XLK",
+      "side": "buy",
+      "qty": "29.8400",
+      "est_usd": 5000.0
+    },
+    {
+      "symbol": "XLP",
+      "side": "buy",
+      "qty": "28.0867",
+      "est_usd": 2500.0
+    },
+    {
+      "symbol": "XLV",
+      "side": "buy",
+      "qty": "13.7756",
+      "est_usd": 2500.0
+    }
+  ]
+}
+{"dry_run": true, "order": {"client_order_id": "mf1.00000000.4", "symbol": "DIA", "asset_class": "stock", "side": "buy", "qty": "9.9102", "type": "market", "time_in_force": "gtc"}}
+{"dry_run": true, "order": {"client_order_id": "mf1.00000000.2", "symbol": "QQQ", "asset_class": "stock", "side": "buy", "qty": "11.0158", "type": "market", "time_in_force": "gtc"}}
+{"dry_run": true, "order": {"client_order_id": "mf1.00000000.1", "symbol": "SPY", "asset_class": "stock", "side": "buy", "qty": "10.1319", "type": "market", "time_in_force": "gtc"}}
+{"dry_run": true, "order": {"client_order_id": "mf1.00000000.5", "symbol": "XLK", "asset_class": "stock", "side": "buy", "qty": "29.84", "type": "market", "time_in_force": "gtc"}}
+{"dry_run": true, "order": {"client_order_id": "mf1.00000000.7", "symbol": "XLP", "asset_class": "stock", "side": "buy", "qty": "28.0867", "type": "market", "time_in_force": "gtc"}}
+{"dry_run": true, "order": {"client_order_id": "mf1.00000000.6", "symbol": "XLV", "asset_class": "stock", "side": "buy", "qty": "13.7756", "type": "market", "time_in_force": "gtc"}}
+== staged day 2 ==
+{
+  "mode": "dry_run",
+  "equity": 100000.0,
+  "weights": {
+    "SPY": 0.12,
+    "QQQ": 0.12,
+    "XLK": 0.08000000000000002,
+    "DIA": 0.08000000000000002,
+    "XLV": 0.04000000000000001,
+    "XLP": 0.04000000000000001
+  },
+  "plan": [
+    {
+      "symbol": "DIA",
+      "side": "buy",
+      "qty": "15.8563",
+      "est_usd": 8000.000000000002
+    },
+    {
+      "symbol": "QQQ",
+      "side": "buy",
+      "qty": "17.6252",
+      "est_usd": 12000.0
+    },
+    {
+      "symbol": "SPY",
+      "side": "buy",
+      "qty": "16.2111",
+      "est_usd": 12000.0
+    },
+    {
+      "symbol": "XLK",
+      "side": "buy",
+      "qty": "47.7440",
+      "est_usd": 8000.000000000002
+    },
+    {
+      "symbol": "XLP",
+      "side": "buy",
+      "qty": "44.9387",
+      "est_usd": 4000.000000000001
+    },
+    {
+      "symbol": "XLV",
+      "side": "buy",
+      "qty": "22.0409",
+      "est_usd": 4000.000000000001
+    }
+  ]
+}
+{"dry_run": true, "order": {"client_order_id": "mf1.00000000.104", "symbol": "DIA", "asset_class": "stock", "side": "buy", "qty": "15.8563", "type": "market", "time_in_force": "gtc"}}
+{"dry_run": true, "order": {"client_order_id": "mf1.00000000.102", "symbol": "QQQ", "asset_class": "stock", "side": "buy", "qty": "17.6252", "type": "market", "time_in_force": "gtc"}}
+{"dry_run": true, "order": {"client_order_id": "mf1.00000000.101", "symbol": "SPY", "asset_class": "stock", "side": "buy", "qty": "16.2111", "type": "market", "time_in_force": "gtc"}}
+{"dry_run": true, "order": {"client_order_id": "mf1.00000000.105", "symbol": "XLK", "asset_class": "stock", "side": "buy", "qty": "47.744", "type": "market", "time_in_force": "gtc"}}
+{"dry_run": true, "order": {"client_order_id": "mf1.00000000.107", "symbol": "XLP", "asset_class": "stock", "side": "buy", "qty": "44.9387", "type": "market", "time_in_force": "gtc"}}
+{"dry_run": true, "order": {"client_order_id": "mf1.00000000.106", "symbol": "XLV", "asset_class": "stock", "side": "buy", "qty": "22.0409", "type": "market", "time_in_force": "gtc"}}
+== staged day 3 ==
+{
+  "mode": "dry_run",
+  "equity": 100000.0,
+  "weights": {
+    "SPY": 0.124995,
+    "QQQ": 0.124995,
+    "XLK": 0.08333000000000002,
+    "DIA": 0.08333000000000002,
+    "XLV": 0.04166500000000001,
+    "XLP": 0.04166500000000001
+  },
+  "plan": [
+    {
+      "symbol": "DIA",
+      "side": "buy",
+      "qty": "16.5163",
+      "est_usd": 8333.000000000002
+    },
+    {
+      "symbol": "QQQ",
+      "side": "buy",
+      "qty": "18.3589",
+      "est_usd": 12499.5
+    },
+    {
+      "symbol": "SPY",
+      "side": "buy",
+      "qty": "16.8859",
+      "est_usd": 12499.5
+    },
+    {
+      "symbol": "XLK",
+      "side": "buy",
+      "qty": "49.7314",
+      "est_usd": 8333.000000000002
+    },
+    {
+      "symbol": "XLP",
+      "side": "buy",
+      "qty": "46.8093",
+      "est_usd": 4166.500000000001
+    },
+    {
+      "symbol": "XLV",
+      "side": "buy",
+      "qty": "22.9584",
+      "est_usd": 4166.500000000001
+    }
+  ]
+}
+{"dry_run": true, "order": {"client_order_id": "mf1.00000000.204", "symbol": "DIA", "asset_class": "stock", "side": "buy", "qty": "16.5163", "type": "market", "time_in_force": "gtc"}}
+{"dry_run": true, "order": {"client_order_id": "mf1.00000000.202", "symbol": "QQQ", "asset_class": "stock", "side": "buy", "qty": "18.3589", "type": "market", "time_in_force": "gtc"}}
+{"dry_run": true, "order": {"client_order_id": "mf1.00000000.201", "symbol": "SPY", "asset_class": "stock", "side": "buy", "qty": "16.8859", "type": "market", "time_in_force": "gtc"}}
+{"dry_run": true, "order": {"client_order_id": "mf1.00000000.205", "symbol": "XLK", "asset_class": "stock", "side": "buy", "qty": "49.7314", "type": "market", "time_in_force": "gtc"}}
+{"dry_run": true, "order": {"client_order_id": "mf1.00000000.207", "symbol": "XLP", "asset_class": "stock", "side": "buy", "qty": "46.8093", "type": "market", "time_in_force": "gtc"}}
+{"dry_run": true, "order": {"client_order_id": "mf1.00000000.206", "symbol": "XLV", "asset_class": "stock", "side": "buy", "qty": "22.9584", "type": "market", "time_in_force": "gtc"}}

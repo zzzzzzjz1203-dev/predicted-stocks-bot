@@ -1,0 +1,49 @@
+{
+  "mode": "dry_run",
+  "equity": 100000.0,
+  "weights": {
+    "SPY": 0.15,
+    "QQQ": 0.15,
+    "XLV": 0.15,
+    "XLK": 0.15
+  },
+  "plan": [
+    {
+      "symbol": "QQQ",
+      "side": "buy",
+      "qty": "26.8817",
+      "est_usd": 15000.0
+    },
+    {
+      "symbol": "SPY",
+      "side": "buy",
+      "qty": "24.3111",
+      "est_usd": 15000.0
+    },
+    {
+      "symbol": "XLK",
+      "side": "buy",
+      "qty": "54.7445",
+      "est_usd": 15000.0
+    },
+    {
+      "symbol": "XLV",
+      "side": "buy",
+      "qty": "100.6036",
+      "est_usd": 15000.0
+    }
+  ]
+}
+{"dry_run": true, "order": {"client_order_id": "mf1.00000000.1", "symbol": "QQQ", "asset_class": "stock", "side": "buy", "qty": "26.8817", "type": "market", "time_in_force": "gtc"}}
+{"dry_run": true, "order": {"client_order_id": "mf1.00000000.2", "symbol": "SPY", "asset_class": "stock", "side": "buy", "qty": "24.3111", "type": "market", "time_in_force": "gtc"}}
+{"dry_run": true, "order": {"client_order_id": "mf1.00000000.3", "symbol": "XLK", "asset_class": "stock", "side": "buy", "qty": "54.7445", "type": "market", "time_in_force": "gtc"}}
+{"dry_run": true, "order": {"client_order_id": "mf1.00000000.4", "symbol": "XLV", "asset_class": "stock", "side": "buy", "qty": "100.6036", "type": "market", "time_in_force": "gtc"}}
+exit=0
+PASS test_momentum_positive_trend_beats_flat
+PASS test_plan_sells_before_buys_and_respects_min_trade
+PASS test_weights_capped
+PASS test_bad_data_does_not_crash_strategy
+PASS test_bind_nonce_format_and_determinism
+PASS test_dry_run_orders_tagged_and_stock_only
+PASS test_predicted_json_structural_check
+PASS test_rebalance_idempotent_when_on_target

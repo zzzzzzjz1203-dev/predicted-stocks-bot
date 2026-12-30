@@ -1,0 +1,50 @@
+SPY last 734.44 20d_ret% 0.84 score 0.138
+QQQ last 677.26 20d_ret% 6.84 score 0.816
+XLK last 166.81 20d_ret% 7.07 score 0.645
+IWM last 266.77 20d_ret% -0.78 score -0.147
+DIA last 500.17 20d_ret% -0.22 score -0.045
+XLV last 179.76 20d_ret% -2.13 score -0.521
+XLP last 88.37 20d_ret% -4.26 score -1.035
+XLU last 43.35 20d_ret% -0.6 score -0.134
+weights top4: {'QQQ': 0.15, 'XLK': 0.15, 'SPY': 0.15}
+weights top6: {'QQQ': 0.1, 'XLK': 0.1, 'SPY': 0.1}
+
+ current top4 15% x3 sessions fills= 3
+('session1', 'buy', 'QQQ', 22.1242, 15000)
+('session1', 'buy', 'SPY', 20.5063, 15000)
+('session1', 'buy', 'XLK', 88.9732, 15000)
+('session1', 'equity', 100000.0, 'cash', 55000.07, 'weights', {'QQQ': 0.15, 'XLK': 0.15, 'SPY': 0.15})
+('session2', 'equity', 99405.75, 'cash', 55000.07, 'weights', {'QQQ': 0.15, 'XLK': 0.15, 'SPY': 0.15})
+('session3', 'equity', 99886.18, 'cash', 55000.07, 'weights', {'QQQ': 0.15, 'XLK': 0.15, 'SPY': 0.15})
+
+ proposed top6 10% x3 sessions fills= 3
+('session1', 'buy', 'QQQ', 14.7494, 10000)
+('session1', 'buy', 'SPY', 13.6709, 10000)
+('session1', 'buy', 'XLK', 59.3154, 10000)
+('session1', 'equity', 100000.0, 'cash', 70000.08, 'weights', {'QQQ': 0.1, 'XLK': 0.1, 'SPY': 0.1})
+('session2', 'equity', 99603.84, 'cash', 70000.08, 'weights', {'QQQ': 0.1, 'XLK': 0.1, 'SPY': 0.1})
+('session3', 'equity', 99924.12, 'cash', 70000.08, 'weights', {'QQQ': 0.1, 'XLK': 0.1, 'SPY': 0.1})
+
+--- staged core-satellite plan ---
+session1 equity=100000.00 gross_target=30.0% orders=6
+  buy DIA 10.0526 5000 5.0% equity
+  buy QQQ 11.0621 7500 7.5% equity
+  buy SPY 10.2531 7500 7.5% equity
+  buy XLK 29.6577 5000 5.0% equity
+  buy XLP 28.65 2500 2.5% equity
+  buy XLV 14.0402 2500 2.5% equity
+  end equity=100000.00 cash=70000.12 holdings_usd={'DIA': 5000, 'QQQ': 7500, 'SPY': 7500, 'XLK': 5000, 'XLP': 2500, 'XLV': 2500}
+session2 equity=99784.15 gross_target=48.0% orders=6
+  buy DIA 6.0053 2985 3.0% equity
+  buy QQQ 6.8313 4571 4.6% equity
+  buy SPY 6.179 4503 4.5% equity
+  buy XLK 18.7988 3097 3.1% equity
+  buy XLP 16.727 1471 1.5% equity
+  buy XLV 8.3153 1485 1.5% equity
+  end equity=99784.15 cash=51887.85 holdings_usd={'DIA': 7983, 'QQQ': 11974, 'SPY': 11974, 'XLK': 7983, 'XLP': 3991, 'XLV': 3991}
+session3 equity=100218.03 gross_target=50.0% orders=3
+  buy DIA 0.6387 319 0.3% equity
+  buy QQQ 0.6028 408 0.4% equity
+  buy SPY 0.624 458 0.5% equity
+  end equity=100218.03 cash=50701.85 holdings_usd={'DIA': 8351, 'QQQ': 12527, 'SPY': 12527, 'XLK': 8083, 'XLP': 4010, 'XLV': 4019}
+total fills 15 tagged 100% mf1.<commit8>.<n>
